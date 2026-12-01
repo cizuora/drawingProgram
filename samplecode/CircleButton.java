@@ -32,7 +32,7 @@ public class CircleButton extends JButton implements ActionListener {
         private int pointCount = 0;
 
         @Override
-        public void mouseClicked(MouseEvent event) {
+        public void mousePressed(MouseEvent event) {
             if (++pointCount == 1) {
                 // First click: center of the circle
                 circleCommand = new CircleCommand(View.mapPoint(event.getPoint()));

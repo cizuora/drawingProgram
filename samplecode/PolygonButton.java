@@ -30,25 +30,27 @@ public class PolygonButton extends JButton implements ActionListener {
 
     private class MouseHandler extends MouseAdapter {
         @Override
-        public void mouseClicked(MouseEvent event) {
-            if (event.getButton() == MouseEvent.BUTTON3) {
-                // Right click to finish the polygon
-                if (polygonCommand != null) {
-                    drawingPanel.removeMouseListener(this);
-                    drawingPanel.removeMouseMotionListener(this);
-                    view.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-                    undoManager.endCommand(polygonCommand);
-                    polygonCommand = null; // Reset for next polygon
-                }
-                return;
+        public void mousePressed(MouseEvent event) {
+        int button = event.getButton();
+        if (button == MouseEvent.BUTTON3) {
+            // Right click to finish the polygon
+            if (polygonCommand != null) {
+                drawingPanel.removeMouseListener(this);
+                drawingPanel.removeMouseMotionListener(this);
+                view.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+                undoManager.endCommand(polygonCommand);
+                polygonCommand = null; // Reset for next polygon
             }
+        } else if (button == MouseEvent.BUTTON1) {
+            Point point = View.mapPoint(event.getPoint());
             if (polygonCommand == null) {
-                polygonCommand = new PolygonCommand(View.mapPoint(event.getPoint()));
+                polygonCommand = new PolygonCommand(point);
                 undoManager.beginCommand(polygonCommand);
-            }
-            else {
-                polygonCommand.addPoint(View.mapPoint(event.getPoint()));
+            } else {
+                polygonCommand.addPoint(point);
             }
         }
+        // Any other button is ignored
     }
+}
 }

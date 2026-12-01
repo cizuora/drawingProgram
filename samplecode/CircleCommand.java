@@ -41,20 +41,21 @@ public class CircleCommand extends Command {
         radiusProvided = true;
     }
 
+    @Override
     public void execute() {
         model.addItem(circle);
     }
-  
+    @Override
     public boolean undo() {
         model.removeItem(circle);
         return true;
     }
-
+    @Override
     public boolean redo() {
         execute();
         return true;
     }
-
+    @Override
     public boolean end() {
         if (circle.getCenter() == null) {
         undo();
