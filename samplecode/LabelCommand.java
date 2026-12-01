@@ -24,4 +24,15 @@ public class LabelCommand extends Command {
     execute();
     return true;
   }
+  // Typing is over: hide the "_" cursor. A label with no text is discarded
+  // (removed from the drawing and kept off the undo history).
+  @Override
+  public boolean end() {
+    label.stopEditing();
+    if (label.getText().length() == 0) {
+      undo();
+      return false;
+    }
+    return true;
+  }
 }

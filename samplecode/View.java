@@ -35,6 +35,7 @@ class View extends JFrame {
   }
   private class DrawingPanel extends JPanel {
     private MouseListener currentMouseListener;
+    private MouseMotionListener currentMouseMotionListener;
     private KeyListener currentKeyListener;
     private FocusListener currentFocusListener;
     public DrawingPanel() {
@@ -57,9 +58,19 @@ class View extends JFrame {
     }
     @Override
     public void addMouseListener(MouseListener newListener) {
+      // A new tool is taking over the panel: detach the previous tool's
+      // click listener AND its motion listener, so it stops reacting.
       removeMouseListener(currentMouseListener);
+      removeMouseMotionListener(currentMouseMotionListener);
+      currentMouseMotionListener = null;
       currentMouseListener =  newListener;
       super.addMouseListener(newListener);
+    }
+    @Override
+    public void addMouseMotionListener(MouseMotionListener newListener) {
+      removeMouseMotionListener(currentMouseMotionListener);
+      currentMouseMotionListener = newListener;
+      super.addMouseMotionListener(newListener);
     }
     @Override
     public void addKeyListener(KeyListener newListener) {

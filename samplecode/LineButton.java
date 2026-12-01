@@ -17,6 +17,7 @@ public class LineButton  extends JButton implements ActionListener {
     mouseHandler = new MouseHandler();
   }
   public void actionPerformed(ActionEvent event) {
+    mouseHandler.pointCount = 0;  // forget any line abandoned halfway
     view.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
     // Change cursor when button is clicked
     drawingPanel.addMouseListener(mouseHandler);

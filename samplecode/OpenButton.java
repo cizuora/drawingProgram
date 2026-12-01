@@ -13,6 +13,9 @@ public class OpenButton  extends JButton implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e){
     String string = JOptionPane.showInputDialog(view, "Please type new file name");
+    if (string == null || string.trim().isEmpty()) {
+      return;  // dialog cancelled or left blank: nothing to open
+    }
     OpenCommand command = new OpenCommand(string);
     view.setFileName(string);
     undoManager.beginCommand(command);

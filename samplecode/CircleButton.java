@@ -21,6 +21,7 @@ public class CircleButton extends JButton implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
+        mouseHandler.pointCount = 0;  // forget any circle abandoned halfway
         view.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
         // Change cursor when button is clicked
         drawingPanel.addMouseListener(mouseHandler);

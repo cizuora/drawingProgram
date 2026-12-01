@@ -15,6 +15,9 @@ public class SaveButton  extends JButton implements ActionListener {
     String string = view.getFileName();
     if (string == null) {
       string = JOptionPane.showInputDialog(view, "Please specify file name");
+      if (string == null || string.trim().isEmpty()) {
+        return;  // dialog cancelled or left blank: nothing to save
+      }
       view.setFileName(string);
     }
     SaveCommand command = new SaveCommand(string);

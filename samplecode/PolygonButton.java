@@ -21,6 +21,7 @@ public class PolygonButton extends JButton implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
+        polygonCommand = null;  // forget any polygon abandoned halfway
         view.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
         // Change cursor when button is clicked
         drawingPanel.addMouseListener(mouseHandler);

@@ -15,13 +15,9 @@ public class NewSwingUI implements UIContext {
   }
   @Override
   public void drawLabel(String s, Point p) {
-    if (p != null) {
-      if (s != null) {
-        graphics.drawString(s, (int) p.getX(), (int) p.getY());
-      }
+    if (p != null && s != null) {
+      graphics.drawString(s, (int) p.getX(), (int) p.getY());
     }
-    int length = graphics.getFontMetrics().stringWidth(s);
-    graphics.drawString("_", (int)p.getX() + length, (int)p.getY());
   }
   @Override
   public void drawLine(Point point1,  Point point2) {

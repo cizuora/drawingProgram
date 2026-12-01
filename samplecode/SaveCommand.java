@@ -15,4 +15,10 @@ public class SaveCommand extends Command {
   public  boolean redo() {
     return false;
   }
+  // Saving can't be undone, so it is never put on the undo history;
+  // otherwise it would sit on top and block every earlier undo.
+  @Override
+  public boolean end() {
+    return false;
+  }
 }

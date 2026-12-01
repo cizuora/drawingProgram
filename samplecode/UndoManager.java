@@ -22,8 +22,10 @@ public class UndoManager {
     command.execute();
   }
   public void endCommand(Command command) {
-    command.end();
-    history.push(command);
+    // end() returning false means "discard me": don't put it on the history.
+    if (command.end()) {
+      history.push(command);
+    }
     currentCommand = null;
     model.setChanged();
   }
@@ -33,6 +35,13 @@ public class UndoManager {
     model.setChanged();
   }
   
+  // Forget all undo/redo history (used after opening a different drawing,
+  // whose items the old commands no longer refer to).
+  public void clearHistory() {
+    history.clear();
+    redoStack.clear();
+  }
+
   public void undo() {
     if (!(history.empty())) {
       Command command = (Command) (history.peek());
